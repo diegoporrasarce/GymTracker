@@ -20,6 +20,7 @@ export type SessionItem = {
   routineExerciseId: number | null;
   exerciseId: string;
   name: string;
+  imageUri?: string | null;
   targetSets: number;
   targetReps: number;
   /** kg o null. */
@@ -82,6 +83,7 @@ async function loadItems(routineId: number): Promise<SessionItem[]> {
     routineExerciseId: re.id,
     exerciseId: re.exerciseId,
     name: re.exercise.name,
+    imageUri: re.exercise.imageUri,
     targetSets: re.targetSets,
     targetReps: re.targetReps,
     targetWeight: re.targetWeight,
@@ -185,16 +187,20 @@ export const useWorkoutSession = create<SessionData & SessionActions>()(
 
       startRest: async (seconds) => {
         const s = get();
-        await cancelRestNotification(s.restNotificationId);
+        cancelRestNotification(s.restNotificationId);
         const duration = seconds ?? s.restSeconds;
         if (duration <= 0) {
           set({ restEndsAt: null, restNotificationId: null });
           return;
         }
         const next = s.items[s.index];
-        set({ restEndsAt: Date.now() + duration * 1000, restSeconds: duration, restNotificationId: null });
-        const id = await scheduleRestEnd(duration, next?.name ?? s.routineName);
-        set({ restNotificationId: id });
+        const endsAt = Date.now() + duration * 1000;
+        set({ restEndsAt: endsAt, restSeconds: duration, restNotificationId: null });
+        // La notificación se programa en segundo plano: el permiso puede tardar y no debe bloquear la UI.
+        scheduleRestEnd(duration, next?.name ?? s.routineName).then(async (id) => {
+          if (get().restEndsAt === endsAt) set({ restNotificationId: id });
+          else await cancelRestNotification(id);
+        });
       },
 
       stopRest: async () => {
