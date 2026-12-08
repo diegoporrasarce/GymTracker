@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 const CHANNEL_ID = 'rest-timer';
 let configured = false;
+let channelReady = false;
 
 async function configure(): Promise<boolean> {
   try {
@@ -16,11 +17,20 @@ async function configure(): Promise<boolean> {
         }),
       });
       if (Platform.OS === 'android') {
-        await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-          name: 'Temporizador de descanso',
-          importance: Notifications.AndroidImportance.HIGH,
-          vibrationPattern: [0, 400, 200, 400],
-        });
+        try {
+          await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
+            name: 'Temporizador de descanso',
+            importance: Notifications.AndroidImportance.HIGH,
+            enableVibrate: true,
+            vibrationPattern: [0, 400, 200, 400],
+            sound: 'default',
+            showBadge: false,
+          });
+          channelReady = true;
+        } catch (error) {
+          // Algunas versiones de Expo Go fallan al crear canales: se usa el canal por defecto.
+          console.warn('[notifications] canal no disponible', error);
+        }
       }
       configured = true;
     }
@@ -50,7 +60,7 @@ export async function scheduleRestEnd(seconds: number, exerciseName: string): Pr
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: Math.round(seconds),
-        channelId: CHANNEL_ID,
+        ...(channelReady ? { channelId: CHANNEL_ID } : {}),
       },
     });
   } catch (error) {
