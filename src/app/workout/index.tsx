@@ -22,7 +22,7 @@ import { formatClock, formatNumber, fromDisplayWeight, shortDaysAgo, toDisplayWe
 const KEEP_AWAKE_TAG = 'workout-session';
 
 function useNow(intervalMs: number) {
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), intervalMs);
     return () => clearInterval(t);

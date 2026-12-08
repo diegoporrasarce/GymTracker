@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { subscribe } from '@/db/client';
 
@@ -10,7 +10,9 @@ import { subscribe } from '@/db/client';
 export function useQuery<T>(fn: () => Promise<T>, deps: unknown[]): { data: T | undefined; reload: () => void } {
   const [data, setData] = useState<T>();
   const fnRef = useRef(fn);
-  fnRef.current = fn;
+  useLayoutEffect(() => {
+    fnRef.current = fn;
+  });
   const seq = useRef(0);
 
   const reload = useCallback(() => {

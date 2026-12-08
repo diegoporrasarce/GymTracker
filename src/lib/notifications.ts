@@ -20,6 +20,7 @@ async function configure(): Promise<boolean> {
         try {
           await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
             name: 'Temporizador de descanso',
+            // eslint-disable-next-line import/namespace -- reexportado con `export *` desde un archivo de tipos
             importance: Notifications.AndroidImportance.HIGH,
             enableVibrate: true,
             vibrationPattern: [0, 400, 200, 400],

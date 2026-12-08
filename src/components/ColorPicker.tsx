@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { Button, Dialog, Portal, Text } from 'react-native-paper';
@@ -51,7 +51,7 @@ function Slider({
   colors: string[];
 }) {
   const [width, setWidth] = useState(1);
-  const id = useMemo(() => `g${Math.random().toString(36).slice(2, 8)}`, []);
+  const id = `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const update = (x: number) => onChange(Math.max(0, Math.min(1, x / width)));
   const gesture = Gesture.Pan()
     .runOnJS(true)

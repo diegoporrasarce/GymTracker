@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { Text } from 'react-native-paper';
 
@@ -39,9 +39,11 @@ export function Stepper({
   const theme = useAppTheme();
   const [text, setText] = useState(value == null ? '' : formatNumber(value));
 
-  useEffect(() => {
+  const [synced, setSynced] = useState(value);
+  if (value !== synced) {
+    setSynced(value);
     setText(value == null ? '' : formatNumber(value));
-  }, [value]);
+  }
 
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
   const bump = (dir: 1 | -1) => {

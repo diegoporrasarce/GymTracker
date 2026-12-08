@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import DraggableFlatList, { ScaleDecorator, type RenderItemParams } from 'react-native-draggable-flatlist';
 import { FAB, Icon, Menu, Text, TouchableRipple } from 'react-native-paper';
@@ -24,9 +24,12 @@ export default function HomeScreen() {
   const [items, setItems] = useState<RoutineWithLastDone[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
+  // Copia local para reordenar con arrastre; se resincroniza cuando cambian los datos.
+  const [synced, setSynced] = useState(routines);
+  if (routines !== synced) {
+    setSynced(routines);
     if (routines) setItems(routines);
-  }, [routines]);
+  }
 
   const highlight = (() => {
     if (activeWorkoutId) return { icon: 'play-circle-outline', text: `Continuar: ${activeRoutineName}` };

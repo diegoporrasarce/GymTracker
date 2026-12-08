@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Dialog, Icon, Portal, SegmentedButtons, Text } from 'react-native-paper';
 
@@ -34,9 +34,12 @@ export default function StatsScreen() {
   const [picker, setPicker] = useState(false);
   const [showTable, setShowTable] = useState(false);
 
-  useEffect(() => {
+  const [paramId, setParamId] = useState(params.exerciseId);
+  if (params.exerciseId !== paramId) {
+    setParamId(params.exerciseId);
     if (params.exerciseId) setExerciseId(params.exerciseId);
-  }, [params.exerciseId]);
+  }
+  const [now] = useState(Date.now);
 
   const { data: trained } = useQuery(listTrainedExercises, []);
   const { data: records } = useQuery(getPersonalRecords, []);
@@ -54,14 +57,14 @@ export default function StatsScreen() {
 
   const points = useMemo(() => {
     const days = RANGE_DAYS[range];
-    const from = days == null ? 0 : Date.now() - days * 86_400_000;
+    const from = days == null ? 0 : now - days * 86_400_000;
     return (stats ?? [])
       .filter((s) => s.date >= from)
       .map((s) => ({
         date: s.date,
         value: toDisplayWeight(metric === 'weight' ? s.maxWeight : metric === '1rm' ? s.best1RM : s.volume, units),
       }));
-  }, [stats, range, metric, units]);
+  }, [stats, range, metric, units, now]);
 
   const first = points[0]?.value;
   const last = points[points.length - 1]?.value;

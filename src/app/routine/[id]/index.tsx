@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 import DraggableFlatList, { ScaleDecorator, type RenderItemParams } from 'react-native-draggable-flatlist';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
@@ -49,9 +49,11 @@ export default function RoutineScreen() {
   const [conflictDialog, setConflictDialog] = useState(false);
   const [undo, setUndo] = useState<{ item: RoutineExerciseDetail; order: number[] } | null>(null);
 
-  useEffect(() => {
+  const [synced, setSynced] = useState(exercises);
+  if (exercises !== synced) {
+    setSynced(exercises);
     if (exercises) setItems(exercises);
-  }, [exercises]);
+  }
 
   const minutes = estimateRoutineMinutes(items);
   const isActiveHere = session.workoutId != null && session.routineId === routineId;
