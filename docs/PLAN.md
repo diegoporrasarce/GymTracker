@@ -45,11 +45,13 @@ Fuente de verdad visual: `docs/referencias/*.jpeg` (las capturas son `.jpeg`, no
 - **Duración estimada** = Σ series × (40 s por serie + descanso) redondeado a minutos.
 - **Notificación de fin de descanso**: `expo-notifications` (local, funciona en Expo Go) + `Vibration`.
 - **Sesión activa persistida** con `zustand/persist` sobre `expo-sqlite/kv-store`, y las series se guardan en SQLite al registrarlas.
+- **Seed**: además de comprobar que no hay rutinas, se guarda la marca `seeded` en `settings` para no recrearlas si el usuario borra todas.
+- **Colores de resaltado**: la captura muestra 9 colores + "…" (10 círculos); se replican tal cual.
 - **Selector de color libre**: rueda de tonos + luminosidad hecha con `react-native-svg` (sin dependencias nativas extra).
 
-## Navegación (expo-router)
+## Navegación (expo-router, rutas en `src/app`)
 ```
-app/
+src/app/
   _layout.tsx                 Providers (Paper, GestureHandler, DB) + Stack raíz
   (tabs)/_layout.tsx          Bottom navigation (Entreno, Estadísticas, Historial, Cuerpo, Más)
   (tabs)/index.tsx            1. Inicio
