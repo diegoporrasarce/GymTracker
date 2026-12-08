@@ -24,7 +24,6 @@ export function Header({ title, leftIcon = 'arrow-left', onLeftPress, leftLabel,
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Appbar.Header
-      statusBarHeight={undefined}
       style={{ backgroundColor: theme.colors.app.background, height: 72 }}
       mode="small"
     >
@@ -39,8 +38,8 @@ export function Header({ title, leftIcon = 'arrow-left', onLeftPress, leftLabel,
       {children ?? (
         <Appbar.Content
           title={title ?? ''}
-          titleStyle={{ fontSize: 26, fontWeight: '400' }}
-          style={{ marginLeft: leftIcon === null ? 8 : 12 }}
+          titleStyle={{ fontSize: 24, fontWeight: '400' }}
+          style={{ marginLeft: leftIcon === null ? 8 : 4 }}
         />
       )}
       {actions.map((a) => (
