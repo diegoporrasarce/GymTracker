@@ -13,7 +13,17 @@ import { useWorkoutSession } from '@/store/workout';
 import { darkTheme, lightTheme } from '@/theme';
 
 // Aviso interno de react-native-draggable-flatlist con Reanimated 4 (inofensivo).
-LogBox.ignoreLogs(['[Reanimated] Dependencies should only be used on the web']);
+// react-native-draggable-flatlist pasa dependencias a useAnimatedStyle; Reanimated 4 avisa en cada render.
+// Es inocuo, pero enviar el aviso a Metro en cada render ralentiza el modo desarrollo: se filtra en origen.
+const REANIMATED_DEPS_WARNING = '[Reanimated] Dependencies should only be used on the web';
+LogBox.ignoreLogs([REANIMATED_DEPS_WARNING]);
+if (__DEV__) {
+  const warn = console.warn;
+  console.warn = (...args: unknown[]) => {
+    if (typeof args[0] === 'string' && args[0].startsWith(REANIMATED_DEPS_WARNING)) return;
+    warn(...args);
+  };
+}
 
 export default function RootLayout() {
   const systemScheme = useColorScheme();

@@ -100,13 +100,17 @@ export default function RoutineScreen() {
 
   const saveEditing = async () => {
     if (!editing) return;
-    await updateRoutineExercise(editing.item.id, {
+    const patch = {
       targetSets: editing.sets,
       targetReps: editing.reps,
       targetWeight: editing.weight == null ? null : fromDisplayWeight(editing.weight, units),
       restSeconds: editing.rest,
-    });
+    };
+    const id = editing.item.id;
     setEditing(null);
+    // Actualización optimista: la lista refleja el cambio sin esperar a la recarga.
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+    await updateRoutineExercise(id, patch);
   };
 
   const renderItem = ({ item, drag, isActive }: RenderItemParams<RoutineExerciseDetail>) => {
