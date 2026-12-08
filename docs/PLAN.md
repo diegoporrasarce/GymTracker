@@ -48,6 +48,19 @@ Fuente de verdad visual: `docs/referencias/*.jpeg` (las capturas son `.jpeg`, no
 - **Seed**: además de comprobar que no hay rutinas, se guarda la marca `seeded` en `settings` para no recrearlas si el usuario borra todas.
 - **Colores de resaltado**: la captura muestra 9 colores + "…" (10 círculos); se replican tal cual.
 - **Selector de color libre**: rueda de tonos + luminosidad hecha con `react-native-svg` (sin dependencias nativas extra).
+- **Borrar un ejercicio personalizado** borra también su historial (claves foráneas en cascada); el diálogo lo avisa.
+- **Colores de gráficas**: una sola serie por gráfica (sin leyenda), línea `#3E7BE6` en claro y `#5B8DEF` en oscuro,
+  validados contra la superficie de cada modo; tooltip al tocar y vista de tabla alternativa.
+- **1RM estimado** con la fórmula de Epley: `peso × (1 + reps / 30)`.
+- **Estadísticas** sin ejercicio elegido: se muestra el último ejercicio entrenado.
+- **Medidas corporales**: el peso se guarda siempre en kg y se convierte al mostrar; el resto en cm.
+  Al crear un registro se rellenan los valores del último para editar solo lo que cambia.
+- **Copia de seguridad**: JSON con rutinas, historial terminado, medidas, ejercicios personalizados, favoritos
+  del catálogo y ajustes. El catálogo no se exporta (va con la app). Importar sustituye los datos actuales en una
+  transacción; las filas que apuntan a ejercicios inexistentes se descartan. No se puede importar con un entreno en curso.
+  Las fotos de ejercicios personalizados no viajan en el JSON.
+- **Cambiar de unidades** ajusta el incremento a 2,5 kg o 5 lb.
+- **Plataformas**: solo iOS y Android (`expo export` no genera web).
 
 ## Navegación (expo-router, rutas en `src/app`)
 ```
@@ -56,12 +69,11 @@ src/app/
   (tabs)/_layout.tsx          Bottom navigation (Entreno, Estadísticas, Historial, Cuerpo, Más)
   (tabs)/index.tsx            1. Inicio
   (tabs)/stats.tsx | history.tsx | body.tsx | more.tsx
-  routine/[id].tsx            3. Detalle rutina
+  routine/[id]/index.tsx      3. Detalle rutina
   routine/[id]/history.tsx    Historial de la rutina
   routine-editor.tsx          2. Crear/editar rutina (transparentModal, bottom sheet)
   add-exercises/[routineId].tsx      4. Categorías
-  exercise-list.tsx           5. Lista de grupo / favoritos / personalizados / búsqueda (?group=&routineId=&mode=)
-  exercise-search.tsx         Buscador global
+  exercise-list.tsx           5. Lista de grupo / favoritos / personalizados / búsqueda global (?mode=&group=&routineId=)
   custom-exercise.tsx         Crear ejercicio personalizado
   workout/index.tsx           6. Sesión activa
   workout/summary.tsx         Resumen al terminar

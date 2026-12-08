@@ -48,7 +48,6 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "build:catalog": "node scripts/build-exercise-catalog.ts",
     "lint": "expo lint"
