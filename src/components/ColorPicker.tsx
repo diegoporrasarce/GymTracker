@@ -41,15 +41,7 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } {
 
 const HUES = ['#FF0000', '#FFFF00', '#00FF00', '#00FFFF', '#0000FF', '#FF00FF', '#FF0000'];
 
-function Slider({
-  value,
-  onChange,
-  colors,
-}: {
-  value: number;
-  onChange: (v: number) => void;
-  colors: string[];
-}) {
+function Slider({ value, onChange, colors }: { value: number; onChange: (v: number) => void; colors: string[] }) {
   const [width, setWidth] = useState(1);
   const id = `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const update = (x: number) => onChange(Math.max(0, Math.min(1, x / width)));

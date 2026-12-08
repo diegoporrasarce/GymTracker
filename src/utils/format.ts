@@ -100,8 +100,5 @@ export function estimateRoutineMinutes(items: { targetSets: number; restSeconds:
 
 /** Normaliza para búsquedas sin acentos ni mayúsculas. */
 export function normalize(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }

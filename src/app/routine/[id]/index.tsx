@@ -3,7 +3,18 @@ import { useState } from 'react';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 import DraggableFlatList, { ScaleDecorator, type RenderItemParams } from 'react-native-draggable-flatlist';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import { Button, Dialog, FAB, Icon, IconButton, List, Portal, Snackbar, Text, TouchableRipple } from 'react-native-paper';
+import {
+  Button,
+  Dialog,
+  FAB,
+  Icon,
+  IconButton,
+  List,
+  Portal,
+  Snackbar,
+  Text,
+  TouchableRipple,
+} from 'react-native-paper';
 
 import { ExerciseImage } from '@/components/ExerciseImage';
 import { Header } from '@/components/Header';
@@ -138,7 +149,8 @@ export default function RoutineScreen() {
                 sets: item.targetSets,
                 reps: item.targetReps,
                 rest: item.restSeconds,
-                weight: item.targetWeight == null ? null : Math.round(toDisplayWeight(item.targetWeight, units) * 100) / 100,
+                weight:
+                  item.targetWeight == null ? null : Math.round(toDisplayWeight(item.targetWeight, units) * 100) / 100,
               })
             }
             onLongPress={drag}
@@ -150,7 +162,9 @@ export default function RoutineScreen() {
               <ExerciseImage exerciseId={item.exerciseId} imageUri={item.exercise.imageUri} size={58} />
               <View style={styles.rowText}>
                 <Text style={styles.exerciseName} numberOfLines={2}>
-                  <Text style={{ color: MUSCLE_GROUP_COLOR[item.exercise.muscleGroup], fontWeight: '900' }}>{'› '}</Text>
+                  <Text style={{ color: MUSCLE_GROUP_COLOR[item.exercise.muscleGroup], fontWeight: '900' }}>
+                    {'› '}
+                  </Text>
                   {item.exercise.name}
                 </Text>
                 <Text style={[styles.targets, { color: theme.colors.app.muted }]} numberOfLines={1}>
@@ -158,7 +172,9 @@ export default function RoutineScreen() {
                 </Text>
               </View>
               <View style={styles.rowRight}>
-                <Text style={[styles.lastDone, { color: theme.colors.app.muted }]}>{relativeDays(item.lastDoneAt)}</Text>
+                <Text style={[styles.lastDone, { color: theme.colors.app.muted }]}>
+                  {relativeDays(item.lastDoneAt)}
+                </Text>
                 <IconButton
                   icon="swap-horizontal"
                   size={24}
@@ -219,14 +235,21 @@ export default function RoutineScreen() {
       <View style={[styles.startCard, { backgroundColor: theme.colors.app.startContainer }]}>
         <Pressable
           onPress={start}
-          style={({ pressed }) => [styles.startButton, { backgroundColor: theme.colors.app.start, opacity: pressed ? 0.8 : 1 }]}
+          style={({ pressed }) => [
+            styles.startButton,
+            { backgroundColor: theme.colors.app.start, opacity: pressed ? 0.8 : 1 },
+          ]}
           accessibilityLabel={isActiveHere ? 'Continuar entrenamiento' : 'Iniciar entrenamiento'}
           accessibilityRole="button"
         >
           <Icon source="play" size={34} color="#FFFFFF" />
         </Pressable>
         <Pressable style={styles.flex} onPress={start}>
-          <Text style={[styles.startTitle, { color: theme.colors.app.onStartContainer }]} numberOfLines={1} adjustsFontSizeToFit>
+          <Text
+            style={[styles.startTitle, { color: theme.colors.app.onStartContainer }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
             {isActiveHere ? 'Continuar entrenamiento' : 'Iniciar entrenamiento'}
           </Text>
           <Text style={[styles.startSubtitle, { color: theme.colors.app.onStartContainer }]}>{minutes} min</Text>
@@ -271,11 +294,22 @@ export default function RoutineScreen() {
 
       <Portal>
         {/* Editar objetivos */}
-        <Dialog visible={!!editing} onDismiss={() => setEditing(null)} style={{ backgroundColor: theme.colors.app.sheet }}>
+        <Dialog
+          visible={!!editing}
+          onDismiss={() => setEditing(null)}
+          style={{ backgroundColor: theme.colors.app.sheet }}
+        >
           <Dialog.Title numberOfLines={2}>{editing?.item.exercise.name}</Dialog.Title>
           {editing && (
             <Dialog.Content style={{ gap: 4 }}>
-              <Stepper label="Series" value={editing.sets} step={1} min={1} max={20} onChange={(v) => setEditing({ ...editing, sets: v ?? 1 })} />
+              <Stepper
+                label="Series"
+                value={editing.sets}
+                step={1}
+                min={1}
+                max={20}
+                onChange={(v) => setEditing({ ...editing, sets: v ?? 1 })}
+              />
               <Stepper
                 label="Peso"
                 unit={units}
@@ -286,8 +320,22 @@ export default function RoutineScreen() {
                 max={1000}
                 onChange={(v) => setEditing({ ...editing, weight: v })}
               />
-              <Stepper label="Reps" value={editing.reps} step={1} min={1} max={100} onChange={(v) => setEditing({ ...editing, reps: v ?? 1 })} />
-              <Stepper label="Descanso" unit="s" value={editing.rest} step={15} max={900} onChange={(v) => setEditing({ ...editing, rest: v ?? 0 })} />
+              <Stepper
+                label="Reps"
+                value={editing.reps}
+                step={1}
+                min={1}
+                max={100}
+                onChange={(v) => setEditing({ ...editing, reps: v ?? 1 })}
+              />
+              <Stepper
+                label="Descanso"
+                unit="s"
+                value={editing.rest}
+                step={15}
+                max={900}
+                onChange={(v) => setEditing({ ...editing, rest: v ?? 0 })}
+              />
             </Dialog.Content>
           )}
           <Dialog.Actions>
@@ -307,13 +355,24 @@ export default function RoutineScreen() {
         </Dialog>
 
         {/* Descanso para todos */}
-        <Dialog visible={restAllDialog != null} onDismiss={() => setRestAllDialog(null)} style={{ backgroundColor: theme.colors.app.sheet }}>
+        <Dialog
+          visible={restAllDialog != null}
+          onDismiss={() => setRestAllDialog(null)}
+          style={{ backgroundColor: theme.colors.app.sheet }}
+        >
           <Dialog.Title>Descanso entre series</Dialog.Title>
           <Dialog.Content>
             <Text variant="bodyMedium" style={{ marginBottom: 8, color: theme.colors.app.muted }}>
               Se aplicará a todos los ejercicios de la rutina.
             </Text>
-            <Stepper label="Descanso" unit="s" value={restAllDialog} step={15} max={900} onChange={(v) => setRestAllDialog(v ?? 0)} />
+            <Stepper
+              label="Descanso"
+              unit="s"
+              value={restAllDialog}
+              step={15}
+              max={900}
+              onChange={(v) => setRestAllDialog(v ?? 0)}
+            />
           </Dialog.Content>
           <Dialog.Actions>
             <Button onPress={() => setRestAllDialog(null)}>Cancelar</Button>
@@ -329,10 +388,18 @@ export default function RoutineScreen() {
           </Dialog.Actions>
         </Dialog>
 
-        <Dialog visible={shareDialog} onDismiss={() => setShareDialog(false)} style={{ backgroundColor: theme.colors.app.sheet }}>
+        <Dialog
+          visible={shareDialog}
+          onDismiss={() => setShareDialog(false)}
+          style={{ backgroundColor: theme.colors.app.sheet }}
+        >
           <Dialog.Title>Compartir rutina</Dialog.Title>
           <Dialog.Content>
-            <List.Item title="Como texto" left={(p) => <List.Icon {...p} icon="text" />} onPress={() => share('text')} />
+            <List.Item
+              title="Como texto"
+              left={(p) => <List.Icon {...p} icon="text" />}
+              onPress={() => share('text')}
+            />
             <List.Item
               title="Como JSON"
               description="Se puede pegar al crear una rutina"
@@ -367,7 +434,9 @@ export default function RoutineScreen() {
         <Dialog visible={conflictDialog} onDismiss={() => setConflictDialog(false)}>
           <Dialog.Title>Hay un entreno en curso</Dialog.Title>
           <Dialog.Content>
-            <Text variant="bodyMedium">«{session.routineName}» sigue abierto. Termínalo o descártalo antes de empezar otro.</Text>
+            <Text variant="bodyMedium">
+              «{session.routineName}» sigue abierto. Termínalo o descártalo antes de empezar otro.
+            </Text>
           </Dialog.Content>
           <Dialog.Actions>
             <Button onPress={() => setConflictDialog(false)}>Cancelar</Button>
@@ -413,7 +482,14 @@ const styles = StyleSheet.create({
   startButton: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center' },
   startTitle: { fontSize: 21, fontWeight: '700' },
   startSubtitle: { fontSize: 17, marginTop: 2 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 6, paddingRight: 4, minHeight: 82, paddingVertical: 6 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 6,
+    paddingRight: 4,
+    minHeight: 82,
+    paddingVertical: 6,
+  },
   rowText: { flex: 1, marginLeft: 10 },
   exerciseName: { fontSize: 18, lineHeight: 23 },
   targets: { fontSize: 15, marginTop: 2 },

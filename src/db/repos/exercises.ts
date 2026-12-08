@@ -53,9 +53,7 @@ function mapUsage(row: ExerciseUsageRow): ExerciseWithUsage {
 
 /** Inserta/actualiza el catálogo incluido en la app sin tocar favoritos. */
 export async function syncCatalog(db: SQLiteDatabase): Promise<void> {
-  const stored = await db.getFirstAsync<{ value: string }>(
-    `SELECT value FROM settings WHERE key = 'catalogVersion'`,
-  );
+  const stored = await db.getFirstAsync<{ value: string }>(`SELECT value FROM settings WHERE key = 'catalogVersion'`);
   if (stored?.value === CATALOG_VERSION) return;
   const now = Date.now();
   await db.withTransactionAsync(async () => {

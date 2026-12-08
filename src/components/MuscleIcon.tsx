@@ -14,7 +14,13 @@ function MuscleIconBase({ group, size = 56 }: Props) {
   const theme = useAppTheme();
   const stroke = theme.colors.app.outline;
   const fill = theme.colors.app.muscle;
-  const line = { stroke, strokeWidth: 2, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const line = {
+    stroke,
+    strokeWidth: 2,
+    fill: 'none',
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
 
   const frontTorso = (
     <G {...line}>

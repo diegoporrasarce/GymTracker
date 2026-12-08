@@ -102,7 +102,11 @@ export default function WorkoutDetailScreen() {
                 <TouchableRipple
                   key={s.id}
                   onPress={() =>
-                    setEditing({ set: s, weight: Math.round(toDisplayWeight(s.weight, units) * 100) / 100, reps: s.reps })
+                    setEditing({
+                      set: s,
+                      weight: Math.round(toDisplayWeight(s.weight, units) * 100) / 100,
+                      reps: s.reps,
+                    })
                   }
                   style={styles.setRow}
                   accessibilityLabel={`Editar serie ${i + 1}`}
@@ -128,7 +132,11 @@ export default function WorkoutDetailScreen() {
       </Sheet>
 
       <Portal>
-        <Dialog visible={!!editing} onDismiss={() => setEditing(null)} style={{ backgroundColor: theme.colors.app.sheet }}>
+        <Dialog
+          visible={!!editing}
+          onDismiss={() => setEditing(null)}
+          style={{ backgroundColor: theme.colors.app.sheet }}
+        >
           <Dialog.Title>Editar serie</Dialog.Title>
           {editing && (
             <Dialog.Content style={{ gap: 4 }}>
@@ -201,7 +209,11 @@ export default function WorkoutDetailScreen() {
           </Dialog.Actions>
         </Dialog>
 
-        <Dialog visible={note != null} onDismiss={() => setNote(null)} style={{ backgroundColor: theme.colors.app.sheet }}>
+        <Dialog
+          visible={note != null}
+          onDismiss={() => setNote(null)}
+          style={{ backgroundColor: theme.colors.app.sheet }}
+        >
           <Dialog.Title>Nota</Dialog.Title>
           <Dialog.Content>
             <TextInput

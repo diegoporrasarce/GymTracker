@@ -19,14 +19,19 @@ type Props = {
 };
 
 /** AppBar "small" de M3 sobre el fondo gris (3-rutina.jpeg, 4-anadir-ejercicio.jpeg). */
-export function Header({ title, leftIcon = 'arrow-left', onLeftPress, leftLabel, actions = [], menu, children }: Props) {
+export function Header({
+  title,
+  leftIcon = 'arrow-left',
+  onLeftPress,
+  leftLabel,
+  actions = [],
+  menu,
+  children,
+}: Props) {
   const theme = useAppTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <Appbar.Header
-      style={{ backgroundColor: theme.colors.app.background, height: 72 }}
-      mode="small"
-    >
+    <Appbar.Header style={{ backgroundColor: theme.colors.app.background, height: 72 }} mode="small">
       {leftIcon !== null && (
         <Appbar.Action
           icon={leftIcon}
@@ -57,7 +62,12 @@ export function Header({ title, leftIcon = 'arrow-left', onLeftPress, leftLabel,
           visible={menuOpen}
           onDismiss={() => setMenuOpen(false)}
           anchor={
-            <Appbar.Action icon="dots-vertical" size={28} onPress={() => setMenuOpen(true)} accessibilityLabel="Más opciones" />
+            <Appbar.Action
+              icon="dots-vertical"
+              size={28}
+              onPress={() => setMenuOpen(true)}
+              accessibilityLabel="Más opciones"
+            />
           }
           anchorPosition="bottom"
         >

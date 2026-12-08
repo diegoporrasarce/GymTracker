@@ -69,10 +69,7 @@ export default function RootLayout() {
                   contentStyle: { backgroundColor: 'transparent' },
                 }}
               />
-              <Stack.Screen
-                name="workout/index"
-                options={{ gestureEnabled: false, animation: 'slide_from_bottom' }}
-              />
+              <Stack.Screen name="workout/index" options={{ gestureEnabled: false, animation: 'slide_from_bottom' }} />
               <Stack.Screen name="workout/summary" options={{ gestureEnabled: false, animation: 'fade' }} />
             </Stack>
           ) : (

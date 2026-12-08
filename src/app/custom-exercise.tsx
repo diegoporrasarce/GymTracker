@@ -168,8 +168,14 @@ export default function CustomExerciseScreen() {
           </Text>
           <View style={styles.chips}>
             {MUSCLE_GROUPS.map((g) => (
-              <Chip key={g} selected={group === g} showSelectedCheck={false} onPress={() => setGroup(g)} mode="outlined"
-                style={group === g ? { backgroundColor: theme.colors.app.tonal } : undefined}>
+              <Chip
+                key={g}
+                selected={group === g}
+                showSelectedCheck={false}
+                onPress={() => setGroup(g)}
+                mode="outlined"
+                style={group === g ? { backgroundColor: theme.colors.app.tonal } : undefined}
+              >
                 {MUSCLE_GROUP_LABEL[g]}
               </Chip>
             ))}
@@ -180,8 +186,13 @@ export default function CustomExerciseScreen() {
           </Text>
           <View style={styles.chips}>
             {EQUIPMENT.map((eq) => (
-              <Chip key={eq} selected={equipment.includes(eq)} onPress={() => toggleEquipment(eq)} mode="outlined"
-                style={equipment.includes(eq) ? { backgroundColor: theme.colors.app.tonal } : undefined}>
+              <Chip
+                key={eq}
+                selected={equipment.includes(eq)}
+                onPress={() => toggleEquipment(eq)}
+                mode="outlined"
+                style={equipment.includes(eq) ? { backgroundColor: theme.colors.app.tonal } : undefined}
+              >
                 {EQUIPMENT_LABEL[eq]}
               </Chip>
             ))}

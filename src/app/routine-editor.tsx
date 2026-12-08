@@ -1,7 +1,15 @@
 import * as Clipboard from 'expo-clipboard';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { Button, Dialog, Icon, IconButton, Menu, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
 import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,13 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ColorPickerDialog } from '@/components/ColorPicker';
 import { RoundButton } from '@/components/ui';
 import { DAY_LABELS } from '@/data/domain';
-import {
-  copyRoutineExercises,
-  createRoutine,
-  getRoutine,
-  listRoutines,
-  updateRoutine,
-} from '@/db/repos/routines';
+import { copyRoutineExercises, createRoutine, getRoutine, listRoutines, updateRoutine } from '@/db/repos/routines';
 import type { RoutineWithLastDone } from '@/db/types';
 import { importSharedExercises, parseSharedRoutine, type SharedRoutine } from '@/lib/routineShare';
 import { ROUTINE_COLORS, useAppTheme } from '@/theme';
@@ -154,7 +156,14 @@ export default function RoutineEditorScreen() {
             <Text style={[styles.label, { color: theme.colors.onSurfaceVariant }]}>Etiqueta</Text>
             <View style={styles.grid}>
               {DAY_LABELS.map((d) => (
-                <RoundButton key={d} label={d} size={CHIP} selected={label === d} onPress={() => setLabel(d)} background={label === d ? undefined : theme.colors.app.chip} />
+                <RoundButton
+                  key={d}
+                  label={d}
+                  size={CHIP}
+                  selected={label === d}
+                  onPress={() => setLabel(d)}
+                  background={label === d ? undefined : theme.colors.app.chip}
+                />
               ))}
               <Menu
                 visible={copyMenu}
@@ -170,7 +179,11 @@ export default function RoutineEditorScreen() {
                   />
                 }
               >
-                <Menu.Item leadingIcon="content-paste" title="Pegar desde el portapapeles" onPress={pasteFromClipboard} />
+                <Menu.Item
+                  leadingIcon="content-paste"
+                  title="Pegar desde el portapapeles"
+                  onPress={pasteFromClipboard}
+                />
                 {copySource && (
                   <Menu.Item
                     leadingIcon="close"

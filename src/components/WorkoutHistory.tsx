@@ -32,7 +32,15 @@ const monthKey = (ts: number) => {
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
 /** Lista de entrenos agrupada por mes, con vista calendario opcional. */
-export function WorkoutHistory({ workouts, units, header }: { workouts: WorkoutListItem[]; units: Units; header?: React.ReactElement }) {
+export function WorkoutHistory({
+  workouts,
+  units,
+  header,
+}: {
+  workouts: WorkoutListItem[];
+  units: Units;
+  header?: React.ReactElement;
+}) {
   const [view, setView] = useState<'list' | 'calendar'>('list');
 
   if (workouts.length === 0) {
@@ -61,7 +69,11 @@ export function WorkoutHistory({ workouts, units, header }: { workouts: WorkoutL
           { value: 'calendar', label: 'Calendario', icon: 'calendar-month-outline' },
         ]}
       />
-      {view === 'list' ? <ListView workouts={workouts} units={units} /> : <CalendarView workouts={workouts} units={units} />}
+      {view === 'list' ? (
+        <ListView workouts={workouts} units={units} />
+      ) : (
+        <CalendarView workouts={workouts} units={units} />
+      )}
     </View>
   );
 }
@@ -102,11 +114,7 @@ export function WorkoutRow({ item, units }: { item: WorkoutListItem; units: Unit
       accessibilityRole="button"
     >
       <>
-        <RoutineCircle
-          label={item.routineLabel ?? '•'}
-          color={item.routineColor ?? theme.colors.app.faded}
-          size={52}
-        />
+        <RoutineCircle label={item.routineLabel ?? '•'} color={item.routineColor ?? theme.colors.app.faded} size={52} />
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={{ fontSize: 18 }} numberOfLines={1}>
             {item.routineName ?? 'Entreno libre'}
@@ -160,7 +168,11 @@ function CalendarView({ workouts, units }: { workouts: WorkoutListItem[]; units:
   return (
     <ScrollView contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 32 }}>
       <View style={styles.calHeader}>
-        <IconButton icon="chevron-left" onPress={() => setCursor(new Date(year, month - 1, 1))} accessibilityLabel="Mes anterior" />
+        <IconButton
+          icon="chevron-left"
+          onPress={() => setCursor(new Date(year, month - 1, 1))}
+          accessibilityLabel="Mes anterior"
+        />
         <View style={{ alignItems: 'center' }}>
           <Text variant="titleMedium">
             {MONTH_NAMES[month]} {year}
@@ -169,7 +181,11 @@ function CalendarView({ workouts, units }: { workouts: WorkoutListItem[]; units:
             {monthCount} {monthCount === 1 ? 'entreno' : 'entrenos'}
           </Text>
         </View>
-        <IconButton icon="chevron-right" onPress={() => setCursor(new Date(year, month + 1, 1))} accessibilityLabel="Mes siguiente" />
+        <IconButton
+          icon="chevron-right"
+          onPress={() => setCursor(new Date(year, month + 1, 1))}
+          accessibilityLabel="Mes siguiente"
+        />
       </View>
       <View style={styles.week}>
         {WEEK_HEADER.map((d) => (
@@ -199,7 +215,12 @@ function CalendarView({ workouts, units }: { workouts: WorkoutListItem[]; units:
                   k === todayKey && ws.length === 0 && { borderWidth: 1, borderColor: theme.colors.primary },
                 ]}
               >
-                <Text style={{ color: ws.length ? '#FFFFFF' : theme.colors.onSurface, fontWeight: ws.length ? '700' : '400' }}>
+                <Text
+                  style={{
+                    color: ws.length ? '#FFFFFF' : theme.colors.onSurface,
+                    fontWeight: ws.length ? '700' : '400',
+                  }}
+                >
                   {day}
                 </Text>
               </View>

@@ -34,7 +34,9 @@ function MaterialTabBar({ state, descriptors, emitter, navigateToTab, insets }: 
           navigateToTab(route.key);
         }
       }}
-      renderIcon={({ route, color }) => <Icon source={TAB_ICONS[routeName(route.key)] ?? 'circle'} size={26} color={color} />}
+      renderIcon={({ route, color }) => (
+        <Icon source={TAB_ICONS[routeName(route.key)] ?? 'circle'} size={26} color={color} />
+      )}
       getLabelText={({ route }) => descriptors[route.key]?.options.title ?? route.key}
       labelMaxFontSizeMultiplier={1.2}
     />

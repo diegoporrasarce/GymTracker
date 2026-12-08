@@ -156,7 +156,9 @@ export default function ExerciseListScreen() {
           <Menu
             visible={sortMenu}
             onDismiss={() => setSortMenu(false)}
-            anchor={<Appbar.Action icon="sort-variant" onPress={() => setSortMenu(true)} accessibilityLabel="Ordenar" />}
+            anchor={
+              <Appbar.Action icon="sort-variant" onPress={() => setSortMenu(true)} accessibilityLabel="Ordenar" />
+            }
           >
             {(Object.keys(SORT_LABEL) as Sort[]).map((s) => (
               <Menu.Item
@@ -199,7 +201,11 @@ export default function ExerciseListScreen() {
           />
           {/* Menú de ordenación anclado bajo el icono */}
           <View style={styles.sortAnchor} pointerEvents="box-none">
-            <Menu visible={sortMenu} onDismiss={() => setSortMenu(false)} anchor={<View style={{ width: 1, height: 1 }} />}>
+            <Menu
+              visible={sortMenu}
+              onDismiss={() => setSortMenu(false)}
+              anchor={<View style={{ width: 1, height: 1 }} />}
+            >
               {(Object.keys(SORT_LABEL) as Sort[]).map((s) => (
                 <Menu.Item
                   key={s}
@@ -265,8 +271,14 @@ export default function ExerciseListScreen() {
                       )}
                     </View>
                     <View style={styles.rowRight}>
-                      {item.isFavorite ? <Icon source="star" size={24} color={theme.colors.app.star} /> : <View style={{ height: 24 }} />}
-                      <Text style={[styles.date, { color: theme.colors.app.muted }]}>{relativeDays(item.lastDoneAt)}</Text>
+                      {item.isFavorite ? (
+                        <Icon source="star" size={24} color={theme.colors.app.star} />
+                      ) : (
+                        <View style={{ height: 24 }} />
+                      )}
+                      <Text style={[styles.date, { color: theme.colors.app.muted }]}>
+                        {relativeDays(item.lastDoneAt)}
+                      </Text>
                     </View>
                   </>
                 </TouchableRipple>
@@ -384,10 +396,23 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   searchbar: { flex: 1, marginHorizontal: 8, borderRadius: 28 },
   sortAnchor: { position: 'absolute', right: 72, top: 64 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 12, paddingRight: 16, minHeight: 82, paddingVertical: 6 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 12,
+    paddingRight: 16,
+    minHeight: 82,
+    paddingVertical: 6,
+  },
   rowText: { flex: 1, marginLeft: 16, marginRight: 8 },
   name: { fontSize: 19, lineHeight: 24 },
-  rowRight: { alignSelf: 'stretch', alignItems: 'flex-end', justifyContent: 'space-between', paddingVertical: 4, minWidth: 64 },
+  rowRight: {
+    alignSelf: 'stretch',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    paddingVertical: 4,
+    minWidth: 64,
+  },
   date: { fontSize: 15 },
   filters: { position: 'absolute', left: 0, right: 0 },
   filterRow: { paddingHorizontal: 12, gap: 8 },
@@ -399,7 +424,15 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
-  filterIcon: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  filterIcon: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   filterChip: { alignSelf: 'center', marginTop: 8 },
   confirm: { alignSelf: 'flex-end', marginRight: 16, marginBottom: 12 },
 });
