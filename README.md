@@ -45,7 +45,7 @@ Requisitos: [Node.js](https://nodejs.org/) 20 o superior y la app **Expo Go** (S
 [iOS](https://apps.apple.com/app/expo-go/id982107779)).
 
 ```bash
-git clone https://github.com/<tu-usuario>/GymTracker.git
+git clone https://github.com/diegoporrasarce/GymTracker.git
 cd GymTracker
 npm install
 npx expo start
