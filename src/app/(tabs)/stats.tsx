@@ -44,8 +44,12 @@ export default function StatsScreen() {
   const { data: trained } = useQuery(listTrainedExercises, []);
   const { data: records } = useQuery(getPersonalRecords, []);
 
-  // Por defecto, el primer ejercicio entrenado.
-  const selectedId = exerciseId ?? trained?.[0]?.id ?? null;
+  // Por defecto, el último ejercicio entrenado.
+  const lastTrained = trained?.reduce<(typeof trained)[number] | undefined>(
+    (best, e) => (!best || e.lastDate > best.lastDate ? e : best),
+    undefined,
+  );
+  const selectedId = exerciseId ?? lastTrained?.id ?? null;
   const { data: exercise } = useQuery(
     () => (selectedId ? getExercise(selectedId) : Promise.resolve(null)),
     [selectedId],

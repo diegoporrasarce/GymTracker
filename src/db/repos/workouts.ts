@@ -319,11 +319,14 @@ export async function getWorkoutSummary(workoutId: number): Promise<WorkoutSumma
 }
 
 /** Ejercicios con al menos una serie registrada (para el selector de Estadísticas). */
-export async function listTrainedExercises(): Promise<{ id: string; name: string; muscleGroup: string }[]> {
-  return getDb().getAllAsync<{ id: string; name: string; muscleGroup: string }>(
-    `SELECT DISTINCT e.id, e.name, e.muscle_group AS muscleGroup FROM exercises e
+export async function listTrainedExercises(): Promise<
+  { id: string; name: string; muscleGroup: string; lastDate: number }[]
+> {
+  return getDb().getAllAsync<{ id: string; name: string; muscleGroup: string; lastDate: number }>(
+    `SELECT e.id, e.name, e.muscle_group AS muscleGroup, MAX(w.started_at) AS lastDate FROM exercises e
      JOIN workout_sets ws ON ws.exercise_id = e.id
      JOIN workouts w ON w.id = ws.workout_id AND w.ended_at IS NOT NULL
+     GROUP BY e.id
      ORDER BY e.name COLLATE NOCASE`,
   );
 }
