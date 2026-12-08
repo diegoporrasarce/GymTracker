@@ -37,7 +37,9 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -46,7 +48,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "build:catalog": "node --experimental-strip-types scripts/build-exercise-catalog.ts"
+    "build:catalog": "node scripts/build-exercise-catalog.ts"
   },
   "private": true
 }
