@@ -31,6 +31,8 @@ export type AppColors = {
   star: string;
   /** Músculo resaltado en las siluetas. */
   muscle: string;
+  /** Línea de las gráficas (validada con la skill dataviz contra la superficie). */
+  chart: string;
   /** Trazo de las siluetas. */
   outline: string;
   /** Texto secundario (fechas, "Series 3 Peso…"). */
@@ -59,6 +61,7 @@ const lightApp: AppColors = {
   record: '#DA4335',
   star: '#F9C02E',
   muscle: '#5B8DEF',
+  chart: '#3E7BE6',
   outline: '#3C3C44',
   muted: '#5F5F68',
   faded: '#9A9AA2',
@@ -81,6 +84,7 @@ const darkApp: AppColors = {
   record: '#E5554A',
   star: '#F9C02E',
   muscle: '#7FA6F5',
+  chart: '#5B8DEF',
   outline: '#C6C6D0',
   muted: '#A8A8B2',
   faded: '#6E6E78',
