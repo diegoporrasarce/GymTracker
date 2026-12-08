@@ -12,6 +12,10 @@ export type AppColors = {
   sheet: string;
   /** Handle gris de las superficies. */
   handle: string;
+  /** Chips grises sobre el bottom sheet (2-crear-rutina.jpeg). */
+  chip: string;
+  /** Handle ⋮⋮ de las filas reordenables. */
+  dragHandle: string;
   /** Círculos grises (imágenes, botones − / +, chips no seleccionados). */
   circle: string;
   /** Tarjeta destacada rosa de Inicio. */
@@ -44,6 +48,8 @@ const lightApp: AppColors = {
   background: '#F0EFF4',
   sheet: '#FAF8FD',
   handle: '#DADAE0',
+  dragHandle: '#BDBDC6',
+  chip: '#DCDBE1',
   circle: '#E9E8EE',
   highlight: '#EFD6D8',
   onHighlight: '#D9453B',
@@ -64,6 +70,8 @@ const darkApp: AppColors = {
   background: '#121318',
   sheet: '#1B1C22',
   handle: '#45464F',
+  dragHandle: '#5A5B64',
+  chip: '#33343B',
   circle: '#2A2B32',
   highlight: '#4A2B2D',
   onHighlight: '#FFB4AB',

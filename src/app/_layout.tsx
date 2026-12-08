@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, LogBox, StyleSheet, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { PaperProvider, Text } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -11,6 +11,9 @@ import { initDatabase } from '@/db/client';
 import { useSettings } from '@/store/settings';
 import { useWorkoutSession } from '@/store/workout';
 import { darkTheme, lightTheme } from '@/theme';
+
+// Aviso interno de react-native-draggable-flatlist con Reanimated 4 (inofensivo).
+LogBox.ignoreLogs(['[Reanimated] Dependencies should only be used on the web']);
 
 export default function RootLayout() {
   const systemScheme = useColorScheme();
