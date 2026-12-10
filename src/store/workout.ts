@@ -234,7 +234,8 @@ export const useWorkoutSession = create<SessionData & SessionActions>()(
       },
     }),
     {
-      name: 'active-workout',
+      name: 'gymtracker.active-workout',
+      version: 1,
       storage: createJSONStorage(() => Storage),
       skipHydration: true,
       // Solo se persisten los datos (no las acciones).

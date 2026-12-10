@@ -4,7 +4,8 @@ import { syncCatalog } from './repos/exercises';
 import { migrate } from './schema';
 import { seedIfEmpty } from './seed';
 
-export const DATABASE_NAME = 'gymtracker.db';
+// Nombre propio para no chocar con bases de datos de otros proyectos que compartan slug en Expo Go.
+export const DATABASE_NAME = 'gymtracker-data.db';
 
 let db: SQLiteDatabase | null = null;
 

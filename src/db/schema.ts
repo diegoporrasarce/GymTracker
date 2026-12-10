@@ -89,6 +89,17 @@ export async function migrate(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const current = row?.user_version ?? 0;
+  if (current === 0) {
+    // Una base sin versión pero con tablas no la ha creado esta app: no se toca.
+    const tables = await db.getAllAsync<{ name: string }>(
+      `SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`,
+    );
+    if (tables.length > 0) {
+      throw new Error(
+        `La base de datos contiene tablas que no reconoce esta versión (${tables.map((t) => t.name).join(', ')}).`,
+      );
+    }
+  }
   for (let v = current; v < MIGRATIONS.length; v++) {
     await db.withTransactionAsync(async () => {
       await db.execAsync(MIGRATIONS[v]);
