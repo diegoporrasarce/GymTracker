@@ -1,46 +1,43 @@
 # GymTracker
 
-App móvil para registrar entrenamientos de gimnasio: rutinas por día, catálogo de ejercicios con imágenes,
-sesión de entrenamiento con temporizador de descanso, historial, estadísticas y medidas corporales.
-Todo funciona sin conexión y los datos se guardan solo en el dispositivo (SQLite).
+**English** · [Español](README.es.md)
 
-Hecha con **Expo SDK 58**, **expo-router**, **React Native Paper (Material 3)**, **expo-sqlite** y **zustand**.
-Funciona en **Expo Go**, sin necesidad de compilar nada nativo.
+Mobile app to log gym workouts: routines per day, an exercise catalogue with images, workout sessions with a
+rest timer, history, statistics and body measurements. Everything works offline and data is stored only on the
+device (SQLite).
 
-## Capturas de referencia
+Built with **Expo SDK 58**, **expo-router**, **React Native Paper (Material 3)**, **expo-sqlite**, **zustand**
+and **TypeScript**. Runs in **Expo Go**, no native build required.
 
-El diseño replica estas capturas (`docs/referencias/`):
+## Features
 
-| Inicio | Crear rutina | Rutina |
-|:---:|:---:|:---:|
-| <img src="docs/referencias/1-inicio.jpeg" width="230"> | <img src="docs/referencias/2-crear-rutina.jpeg" width="230"> | <img src="docs/referencias/3-rutina.jpeg" width="230"> |
+- **Workout (home)**: training plan with drag-to-reorder routines, last workout and a shortcut to resume a
+  session in progress. Ships with 4 sample routines.
+- **Routines**: create and edit (name, day label, colour from a palette or custom), exercises with target sets,
+  weight, reps and rest; reorder, replace, undo on delete, share as text.
+- **Catalogue**: 154 exercises from free-exercise-db translated into Spanish, grouped by muscle, with favourites,
+  search, sorting, equipment filters and custom exercises with photo.
+- **Workout session**: per-exercise carousel with target, today's sets and recent history, quick weight/reps
+  logging, rest timer with notification and vibration, optional keep-awake, notes and a final summary with
+  personal records. The session survives closing the app.
+- **Statistics**: per-exercise progress of max weight, estimated 1RM (Epley) or volume over 1 month, 3 months,
+  1 year or all time; table view and personal records.
+- **History**: monthly list or calendar; workout detail with editing and deletion of sets.
+- **Body**: body weight and measurements (chest, waist, hips, arm, thigh) with a chart.
+- **More**: kg/lb units, weight increment, default rest, light/dark/system theme and JSON backup (export/import).
 
-| Añadir ejercicio | Grupo muscular | Entrenamiento |
-|:---:|:---:|:---:|
-| <img src="docs/referencias/4-anadir-ejercicio.jpeg" width="230"> | <img src="docs/referencias/5-grupo-muscular.jpeg" width="230"> | <img src="docs/referencias/6-entrenamiento.jpeg" width="230"> |
+## Technical highlights
 
-## Funciones
+- **Typed repositories over `expo-sqlite`** with versioned migrations (`PRAGMA user_version`), no ORM.
+- **Global state with zustand** for settings and the active session, persisted so a workout is never lost.
+- **Exercise catalogue build script** (`scripts/build-exercise-catalog.ts`) that downloads free-exercise-db,
+  crops, desaturates and converts the images to WebP with `sharp`.
+- **Hand-drawn SVG muscle icons** and a custom trend chart.
+- ESLint + Prettier, strict TypeScript, conventional commits.
 
-- **Entreno (inicio)**: plan de entrenamiento con rutinas reordenables por arrastre, último entreno y acceso
-  para continuar una sesión en curso. Se incluyen 4 rutinas de ejemplo (Mar, Jue, Vie, Sáb).
-- **Rutinas**: crear y editar (nombre, etiqueta de día, color de una paleta o libre), ejercicios con series,
-  peso, repeticiones y descanso objetivo; reordenar, sustituir, deshacer al borrar, compartir como texto.
-- **Catálogo**: 154 ejercicios de free-exercise-db traducidos al español, por grupo muscular, con favoritos,
-  búsqueda, ordenación, filtro por equipamiento y ejercicios personalizados con foto.
-- **Sesión de entrenamiento**: carrusel por ejercicio con objetivo, series de hoy e historial reciente,
-  registro rápido de peso y repeticiones, temporizador de descanso con notificación y vibración,
-  pantalla siempre encendida opcional, notas y resumen final con récords personales.
-  La sesión sobrevive a cerrar la app.
-- **Estadísticas**: evolución por ejercicio del peso máximo, 1RM estimado (Epley) o volumen, en rangos de
-  1 mes, 3 meses, 1 año o todo; vista de tabla y récords personales.
-- **Historial**: lista por meses o calendario; detalle de cada entreno con edición y borrado de series.
-- **Cuerpo**: peso corporal y medidas (pecho, cintura, cadera, brazo, muslo) con gráfica.
-- **Más**: unidades kg/lb, incremento de peso, descanso por defecto, tema claro/oscuro/sistema y
-  copia de seguridad en JSON (exportar e importar).
+## Running it in Expo Go
 
-## Cómo ejecutarla en Expo Go
-
-Requisitos: [Node.js](https://nodejs.org/) 20 o superior y la app **Expo Go** (SDK 58) en el móvil
+Requirements: [Node.js](https://nodejs.org/) 20+ and the **Expo Go** app (SDK 58) on your phone
 ([Android](https://play.google.com/store/apps/details?id=host.exp.exponent) ·
 [iOS](https://apps.apple.com/app/expo-go/id982107779)).
 
@@ -51,57 +48,53 @@ npm install
 npx expo start
 ```
 
-Escanea el código QR con la cámara (iOS) o desde Expo Go (Android). El móvil y el ordenador deben estar en
-la misma red; si no es posible, usa `npx expo start --tunnel`.
-
-Con un emulador de Android abierto también puedes pulsar `a` en la terminal de Expo (o `npm run android`).
-
-> **Nota sobre Expo Go:** las notificaciones locales del fin de descanso funcionan, pero Expo Go muestra
-> avisos sobre las notificaciones push (que la app no usa). En una *development build* desaparecen.
+Scan the QR code with the camera (iOS) or from Expo Go (Android). Phone and computer must be on the same
+network; otherwise use `npx expo start --tunnel`. With an Android emulator open you can press `a` (or run
+`npm run android`).
 
 ## Scripts
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm start` | Arranca el servidor de desarrollo |
-| `npm run android` / `npm run ios` | Arranca y abre en el emulador |
-| `npm run typecheck` | Comprueba tipos (`tsc --noEmit`) |
-| `npm run lint` | Linter (`expo lint`) |
-| `npm run build:catalog` | Regenera el catálogo y las imágenes desde free-exercise-db |
+| `npm start` | Start the dev server |
+| `npm run android` / `npm run ios` | Start and open in the emulator |
+| `npm run typecheck` | Type check (`tsc --noEmit`) |
+| `npm run lint` | Lint (`expo lint`) |
+| `npm run build:catalog` | Rebuild the catalogue and images from free-exercise-db |
 
-## Estructura
+## Project structure
 
 ```
 src/
-  app/                      Rutas (expo-router): cada archivo es una pantalla
-    (tabs)/                 Pestañas: Entreno, Estadísticas, Historial, Cuerpo, Más
-    routine/[id]/           Detalle de rutina e historial de la rutina
-    routine-editor.tsx      Crear/editar rutina (hoja inferior)
-    add-exercises/          Categorías para añadir ejercicios
-    exercise-list.tsx       Lista por grupo, favoritos, personalizados o búsqueda
-    custom-exercise.tsx     Crear/editar ejercicio personalizado
-    workout/                Sesión activa y resumen
-    workout-detail/[id].tsx Detalle de un entreno pasado
-  components/               Componentes reutilizables (gráfica, iconos SVG, stepper…)
-  data/                     Catálogo de ejercicios y dominio (grupos, equipamiento)
-  db/                       SQLite: esquema y migraciones, repositorios, datos iniciales
-  store/                    Estado global con zustand (ajustes, sesión activa)
-  lib/                      Copia de seguridad, notificaciones, compartir rutina
-  utils/                    Formato de números, fechas y unidades
-  theme.ts                  Tema Material 3 claro/oscuro
-assets/exercises/           Imágenes del catálogo (WebP)
-scripts/                    Generador del catálogo
-docs/                       Plan, decisiones de diseño y capturas de referencia
+  app/                      Routes (expo-router): one file per screen
+    (tabs)/                 Tabs: Workout, Stats, History, Body, More
+    routine/[id]/           Routine detail and routine history
+    routine-editor.tsx      Create/edit routine (bottom sheet)
+    add-exercises/          Categories to add exercises
+    exercise-list.tsx       List by muscle group, favourites, custom or search
+    custom-exercise.tsx     Create/edit a custom exercise
+    workout/                Active session and summary
+    workout-detail/[id].tsx Past workout detail
+  components/               Reusable components (chart, SVG icons, stepper…)
+  data/                     Exercise catalogue and domain (muscle groups, equipment)
+  db/                       SQLite: schema and migrations, repositories, seed data
+  store/                    Global state with zustand (settings, active session)
+  lib/                      Backup, notifications, routine sharing
+  utils/                    Number, date and unit formatting
+  theme.ts                  Material 3 light/dark theme
+assets/exercises/           Catalogue images (WebP)
+scripts/                    Catalogue generator
+docs/                       Plan and design decisions
 ```
 
-Las decisiones tomadas ante ambigüedades están documentadas en [`docs/PLAN.md`](docs/PLAN.md).
+Design decisions are documented (in Spanish) in [`docs/PLAN.md`](docs/PLAN.md).
 
-## Créditos
+## Credits
 
-- Datos e imágenes de ejercicios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) de
-  Ollie Jennings, bajo [The Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md)
-  (dominio público). Las imágenes se han recortado, desaturado y convertido a WebP, y los nombres traducidos.
-- Iconos: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0).
-- Siluetas musculares: SVG propios.
+- Exercise data and images: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by Ollie Jennings,
+  under [The Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md) (public domain).
+  Images were cropped, desaturated and converted to WebP, and names translated.
+- Icons: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0).
+- Muscle silhouettes: original SVGs.
 
-Detalles en [`CREDITS.md`](CREDITS.md).
+More in [`CREDITS.md`](CREDITS.md).

@@ -32,7 +32,7 @@ export default function RoutineEditorScreen() {
   const theme = useAppTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  // 5 chips por fila como en la captura.
+  // 5 chips por fila.
   const CHIP = Math.min(60, Math.floor((width - PAD * 2 - GAP * 4) / 5));
   const params = useLocalSearchParams<{ id?: string }>();
   const editingId = params.id ? Number(params.id) : null;

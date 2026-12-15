@@ -1,7 +1,7 @@
 import { MD3DarkTheme, MD3LightTheme, useTheme, type MD3Theme } from 'react-native-paper';
 
 /**
- * Paleta extraída de las capturas de `docs/referencias`.
+ * Paleta de colores de la app (Material 3).
  * Los colores "de app" (verde de iniciar, rojo del FAB, rosa de la tarjeta…)
  * se exponen en `theme.colors.app` para no mezclarlos con los roles M3.
  */

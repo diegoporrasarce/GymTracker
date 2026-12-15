@@ -1,21 +1,9 @@
 # GymTracker — Plan
 
 App móvil (Expo SDK 58 + expo-router + react-native-paper M3) para registrar entrenos de gimnasio.
-Fuente de verdad visual: `docs/referencias/*.jpeg` (las capturas son `.jpeg`, no `.png`).
-
-## Análisis de las capturas
-
-| Captura | Elementos clave |
-|---|---|
-| 1-inicio | Fondo `#F0EFF4`; search bar blanca píldora (alto ≈56, radio 28) con lupa y ⋮; tarjeta rosa `#EFD6D8` radio 28 con texto rojo `#D9453B`; título "Plan de entrenamiento" (titleMedium); superficie `#FAF8FD` con radio superior 28 y handle gris; filas de ≈ 88 px: handle ⋮⋮ gris, círculo 64 px con etiqueta blanca (titleLarge, bold), nombre (≈ 22 sp), fecha relativa abajo a la derecha (bodyMedium gris); FAB lápiz `#DCE3F9` radio 16; bottom nav M3 con pill `#DCE3F9` en activo. |
-| 2-crear-rutina | Scrim oscuro; sheet `#EEEDF4` radio 28 arriba; ✕, título (headlineSmall), ✓ en pill gris; TextField outlined primario `#435A92`; chips circulares 60 px gris `#DCDCE2`, seleccionado `#435A92` con texto blanco; 10 colores en cuadrícula 5×2 (60 px). |
-| 3-rutina | AppBar con título truncado + calendario, compartir, ⋮; tarjeta verde `#CFE5D0` radio 28; botón ▶ verde `#4CA82A` 64 px; "Iniciar entrenamiento" verde bold y "37 min"; icono ajustes (tune) verde; lista sobre superficie con radio 28: handle, imagen circular 64 px fondo gris, chevron amarillo/verde por grupo, nombre (2 líneas), "Series 3 Peso 27 Reps 10" gris; a la derecha fecha y ⇄; FAB "+". |
-| 4-anadir-ejercicio | AppBar "Añadir ejercicios", buscar, ⋮; filas 64 px con círculo gris + icono (estrella azul, persona roja, siluetas con músculo azul `#5B8DEF`). |
-| 5-grupo-muscular | AppBar con buscar/ordenar/⋮; filas con imagen, nombre 2 líneas, estrella amarilla `#F9C02E` arriba derecha, fecha abajo; barra flotante de chips circulares `#DCE3F9` con iconos de equipamiento. |
-| 6-entrenamiento | AppBar: portapapeles, título, gráfico, lápiz, ⋮; fila de controles (brillo, ⏳ 180 s, ⏱ 0 min, 💬); carrusel imagen + tabla Serie/Peso/Reps con objetivo en gris, "H" y "-7D"; dots de página; "Serie ▾ 1/3", nombre ▾; Peso/Reps grandes con −/+ circulares grises; FAB rojo `#DA4335` 80 px. |
 
 ## Decisiones ante ambigüedades
-- **Etiqueta de objetivo**: la captura dice "Vist.", pero el enunciado pide "Obj." → se usa "Obj.".
+- **Etiqueta de objetivo**: se usa "Obj." (objetivo) en lugar de "Vist." por ser más claro.
 - **Tarjeta rosa**: muestra "Último entreno: hace X días" (o "Aún no hay entrenos") y lleva a Historial.
 - **Persistencia**: repositorios propios tipados sobre `expo-sqlite` (sin Drizzle, para evitar plugins de babel/metro de ficheros `.sql`) y migraciones versionadas con `PRAGMA user_version`.
 - **Ajustes** guardados en una tabla `settings` (clave/valor) para que entren en el backup JSON.
@@ -46,7 +34,7 @@ Fuente de verdad visual: `docs/referencias/*.jpeg` (las capturas son `.jpeg`, no
 - **Notificación de fin de descanso**: `expo-notifications` (local, funciona en Expo Go) + `Vibration`.
 - **Sesión activa persistida** con `zustand/persist` sobre `expo-sqlite/kv-store`, y las series se guardan en SQLite al registrarlas.
 - **Seed**: además de comprobar que no hay rutinas, se guarda la marca `seeded` en `settings` para no recrearlas si el usuario borra todas.
-- **Colores de resaltado**: la captura muestra 9 colores + "…" (10 círculos); se replican tal cual.
+- **Colores de resaltado**: paleta de 9 colores + "…" (10 círculos) para elegir un color libre.
 - **Selector de color libre**: rueda de tonos + luminosidad hecha con `react-native-svg` (sin dependencias nativas extra).
 - **Borrar un ejercicio personalizado** borra también su historial (claves foráneas en cascada); el diálogo lo avisa.
 - **Colores de gráficas**: una sola serie por gráfica (sin leyenda), línea `#3E7BE6` en claro y `#5B8DEF` en oscuro,

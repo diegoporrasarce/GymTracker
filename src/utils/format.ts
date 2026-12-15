@@ -12,7 +12,7 @@ export function daysAgo(ts: number, now = Date.now()): number {
   return Math.max(0, Math.round((startB - startA) / DAY_MS));
 }
 
-/** Formato exacto de las capturas: "Hoy", "-5 Días", "-294 D.". */
+/** Fecha relativa compacta: "Hoy", "-5 Días", "-294 D.". */
 export function relativeDays(ts: number | null | undefined, now = Date.now()): string {
   if (ts == null) return '';
   const d = daysAgo(ts, now);
