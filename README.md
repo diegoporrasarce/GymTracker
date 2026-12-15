@@ -9,6 +9,13 @@ device (SQLite).
 Built with **Expo SDK 58**, **expo-router**, **React Native Paper (Material 3)**, **expo-sqlite**, **zustand**
 and **TypeScript**. Runs in **Expo Go**, no native build required.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="260" alt="inicio">
+  <img src="docs/screenshots/rutina.png" width="260" alt="rutina">
+</p>
+
 ## Features
 
 - **Workout (home)**: training plan with drag-to-reorder routines, last workout and a shortcut to resume a

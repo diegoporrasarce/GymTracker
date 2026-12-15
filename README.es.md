@@ -9,6 +9,13 @@ Todo funciona sin conexión y los datos se guardan solo en el dispositivo (SQLit
 Hecha con **Expo SDK 58**, **expo-router**, **React Native Paper (Material 3)**, **expo-sqlite** y **zustand**.
 Funciona en **Expo Go**, sin necesidad de compilar nada nativo.
 
+## Capturas
+
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="260" alt="inicio">
+  <img src="docs/screenshots/rutina.png" width="260" alt="rutina">
+</p>
+
 ## Funciones
 
 - **Entreno (inicio)**: plan de entrenamiento con rutinas reordenables por arrastre, último entreno y acceso
